@@ -1,38 +1,177 @@
-.App {
-  text-align: center;
+﻿
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif,
+               "Apple Color Emoji", "Segoe UI Emoji",
+               "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco,
+               Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --text-xxs: 0.5rem;     /* 8px */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+html {
+  font-size: 32px;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-normal);
+  color: #1e293b;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+button {
+  font-weight: var(--font-weight-medium);
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 1em;
+}
+
+.app {
   min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4ff 0%, #dde7ff 40%, #ede4ff 100%);
+  padding: 40px 48px;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.add-button {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
   color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
-.App-link {
-  color: #61dafb;
+.add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.add-button:active {
+  transform: scale(0.95);
+}
+
+.add-button .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Icon */
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 5px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* =====================================================
+   Responsive  Desktop (>=1024px)
+   ===================================================== */
+@media (min-width: 1024px) {
+  .app      { padding: 40px 48px; }
+  .title    { font-size: var(--text-3xl); }
+  .subtitle { font-size: var(--text-base); }
+}
+
+/* =====================================================
+   Responsive  Tablet (768px - 1023px)
+   ===================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app { padding: 28px 28px; }
+  .title    { font-size: var(--text-2xl); }
+  .subtitle { font-size: var(--text-sm); }
+}
+
+/* =====================================================
+   Responsive  Mobile (< 768px)
+   ===================================================== */
+@media (max-width: 767px) {
+  .app { padding: 16px 14px; }
+  .title    { font-size: var(--text-xl); }
+  .subtitle { font-size: var(--text-xs); }
+  .header   { flex-direction: column; align-items: stretch; }
+  .add-button {
+    width: 100%;
+    justify-content: center;
+    font-size: var(--text-sm);
+    padding: 10px 16px;
   }
 }

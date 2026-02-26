@@ -1,0 +1,92 @@
+
+.delete-modal { max-width: 500px; }
+
+.delete-modal-body {
+  display: flex;
+  gap: 20px;
+  padding: 28px;
+  align-items: flex-start;
+}
+
+.delete-icon-wrap {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: #fee2e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  stroke: #ef4444;
+}
+
+.delete-modal-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.delete-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.delete-title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  color: #1e293b;
+  margin: 0;
+}
+
+.delete-message {
+  font-size: var(--text-base);
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.delete-message strong {
+  color: #1e293b;
+  font-weight: var(--font-weight-semibold);
+}
+
+.delete-modal .modal-actions {
+  padding: 0;
+  border-top: none;
+}
+
+/* =====================================================
+   Responsive — Desktop (≥1024px)
+   ===================================================== */
+@media (min-width: 1024px) {
+  .delete-title   { font-size: var(--text-xl); }
+  .delete-message { font-size: var(--text-base); }
+}
+
+/* =====================================================
+   Responsive — Tablet (768px – 1023px)
+   ===================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .delete-title       { font-size: var(--text-lg); }
+  .delete-message     { font-size: var(--text-sm); }
+  .delete-modal-body  { padding: 22px; gap: 16px; }
+  .delete-icon-wrap   { width: 46px; height: 46px; }
+}
+
+/* =====================================================
+   Responsive — Mobile (< 768px)
+   ===================================================== */
+@media (max-width: 767px) {
+  .delete-modal       { max-width: 100%; }
+  .delete-modal-body  { flex-direction: column; padding: 20px; gap: 14px; align-items: flex-start; }
+  .delete-icon-wrap   { width: 42px; height: 42px; }
+  .delete-icon-wrap svg { width: 20px; height: 20px; }
+  .delete-title       { font-size: var(--text-base); }
+  .delete-message     { font-size: var(--text-sm); }
+}

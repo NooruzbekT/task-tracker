@@ -1,0 +1,104 @@
+/* =====================================================
+   CustomSelect styles
+   ===================================================== */
+
+.custom-select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  background: white;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-select-trigger:hover { border-color: #93c5fd; }
+
+.custom-select-trigger.open {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.custom-select-chevron {
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.custom-select-chevron.flipped { transform: rotate(180deg); }
+
+.custom-select-dropdown {
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+}
+
+.custom-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: var(--text-xxs);
+  font-weight: var(--font-weight-medium);
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.custom-select-option:hover { background: #f1f5f9; }
+
+.custom-select-option.selected {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.custom-select-check {
+  width: 15px;
+  height: 15px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   Responsive — Desktop (≥1024px)
+   ===================================================== */
+@media (min-width: 1024px) {
+  .custom-select-trigger { font-size: var(--text-xs); height: 36px; }
+}
+
+/* =====================================================
+   Responsive — Tablet (768px – 1023px)
+   ===================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .custom-select-trigger { font-size: var(--text-sm); height: 34px; }
+}
+
+/* =====================================================
+   Responsive — Mobile (< 768px)
+   ===================================================== */
+@media (max-width: 767px) {
+  .custom-select-wrapper  { width: 100%; }
+  .custom-select-trigger  { width: 100%; font-size: var(--text-xs); height: 32px; }
+  .custom-select-option   { font-size: var(--text-xs); padding: 7px 10px; }
+}
