@@ -1,7 +1,9 @@
 import React from 'react';
 import './StatsGrid.css';
+import { useTaskContext } from '../context/TaskContext';
 
-function StatsGrid({ stats }) {
+function StatsGrid() {
+  const { stats } = useTaskContext();
   return (
     <div className="stats-grid">
       <div className="stat-card stat-blue">

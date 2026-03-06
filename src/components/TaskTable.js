@@ -3,6 +3,7 @@ import './TaskTable.css';
 import { CATEGORIES } from '../constants';
 import { getCategoryClass, getAvatarColor, formatDate, isOverdue } from '../utils/taskUtils';
 import CustomSelect from './CustomSelect';
+import { useTaskContext } from '../context/TaskContext';
 
 const STATUS_OPTIONS = [
   { value: 'To-Do', label: 'To-Do' },
@@ -27,19 +28,21 @@ function SortIcon() {
   );
 }
 
-function TaskTable({
-  tasks,
-  sortedTasks,
-  filterStatus,
-  filterCategory,
-  sortField,
-  onFilterStatus,
-  onFilterCategory,
-  onSort,
-  onStatusChange,
-  onEdit,
-  onDelete,
-}) {
+function TaskTable() {
+  const {
+    tasks,
+    sortedTasks,
+    filterStatus,
+    filterCategory,
+    sortField,
+    setFilterStatus,
+    setFilterCategory,
+    handleSort,
+    updateTaskStatus,
+    setEditingTask,
+    setDeletingTaskId,
+  } = useTaskContext();
+
   return (
     <div className="table-container">
       {/* Toolbar */}
@@ -58,13 +61,13 @@ function TaskTable({
           </svg>
           <CustomSelect
             value={filterStatus}
-            onChange={onFilterStatus}
+            onChange={setFilterStatus}
             options={FILTER_STATUS_OPTIONS}
             minWidth={140}
           />
           <CustomSelect
             value={filterCategory}
-            onChange={onFilterCategory}
+            onChange={setFilterCategory}
             options={[{ value: 'All', label: 'All Categories' }, ...CATEGORIES.map(cat => ({ value: cat, label: cat }))]}
             minWidth={150}
           />
@@ -76,19 +79,19 @@ function TaskTable({
         <thead>
           <tr>
             <th>
-              <button className={`sort-button ${sortField === 'title' ? 'active' : ''}`} onClick={() => onSort('title')}>
+              <button className={`sort-button ${sortField === 'title' ? 'active' : ''}`} onClick={() => handleSort('title')}>
                 Task <SortIcon />
               </button>
             </th>
             <th>Category</th>
             <th>
-              <button className={`sort-button ${sortField === 'priority' ? 'active' : ''}`} onClick={() => onSort('priority')}>
+              <button className={`sort-button ${sortField === 'priority' ? 'active' : ''}`} onClick={() => handleSort('priority')}>
                 Priority <SortIcon />
               </button>
             </th>
             <th>Status</th>
             <th>
-              <button className={`sort-button ${sortField === 'dueDate' ? 'active' : ''}`} onClick={() => onSort('dueDate')}>
+              <button className={`sort-button ${sortField === 'dueDate' ? 'active' : ''}`} onClick={() => handleSort('dueDate')}>
                 Due Date <SortIcon />
               </button>
             </th>
@@ -127,7 +130,7 @@ function TaskTable({
                 <td>
                   <CustomSelect
                     value={task.status}
-                    onChange={val => onStatusChange(task.id, val)}
+                    onChange={val => updateTaskStatus(task.id, val)}
                     options={STATUS_OPTIONS}
                     minWidth={130}
                   />
@@ -148,13 +151,13 @@ function TaskTable({
                 </td>
                 <td>
                   <div className="action-buttons">
-                    <button className="action-btn edit-btn" onClick={() => onEdit(task)} title="Edit">
+                    <button className="action-btn edit-btn" onClick={() => setEditingTask(task)} title="Edit">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
                         <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
                       </svg>
                     </button>
-                    <button className="action-btn delete-btn" onClick={() => onDelete(task.id)} title="Delete">
+                    <button className="action-btn delete-btn" onClick={() => setDeletingTaskId(task.id)} title="Delete">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="3 6 5 6 21 6"/>
                         <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
