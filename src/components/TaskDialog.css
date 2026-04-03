@@ -197,6 +197,93 @@
   .btn { font-size: var(--text-base); padding: 10px 20px; }
 }
 
+/* Tags checkboxes — задача 6 */
+.tags-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: #475569;
+  cursor: pointer;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.checkbox-label:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: #3b82f6;
+  width: 14px;
+  height: 14px;
+}
+
+/* Hint text — задача 5 */
+.hint-text {
+  font-size: 0.75rem;
+  color: #f59e0b;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Form preview — задача 3 */
+.form-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.preview-label {
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.preview-value {
+  color: #334155;
+  font-weight: 500;
+}
+
+.preview-sep {
+  color: #cbd5e1;
+}
+
+/* Task tags in table */
+.task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.tag-badge {
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0284c7;
+  font-weight: 500;
+}
+
 /* =====================================================
    Responsive — Tablet (768px – 1023px)
    ===================================================== */

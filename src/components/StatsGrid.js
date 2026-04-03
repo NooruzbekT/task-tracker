@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import './StatsGrid.css';
 
 function StatsGrid({ stats }) {
@@ -78,4 +78,4 @@ function StatsGrid({ stats }) {
   );
 }
 
-export default StatsGrid;
+export default memo(StatsGrid);

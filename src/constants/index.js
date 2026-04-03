@@ -11,6 +11,8 @@ export const STATUSES = ['To-Do', 'In Progress', 'Done'];
 
 export const PRIORITIES = ['Low', 'Medium', 'High'];
 
+export const TAGS = ['Bug', 'Feature', 'Urgent', 'Review', 'Documentation', 'Testing'];
+
 export const AVATAR_COLORS = [
   'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)',
   'linear-gradient(135deg, #10b981 0%, #34d399 100%)',
