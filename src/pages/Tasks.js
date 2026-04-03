@@ -1,46 +1,89 @@
-import React, { useState, useCallback } from 'react';
+/**
+ модалки управляются через useModal.
+ отображение спиннера (loading) и ошибки из TaskContext.
+addTask / updateTask / deleteTask — async через API.
+ */
+import React, { useCallback } from 'react';
 import { useTasks } from '../context/TaskContext';
 import { useFilters } from '../context/FilterContext';
 import { useNotifications } from '../context/NotificationContext';
+import { useModal } from '../hooks/useModal';
 import TaskTable from '../components/TaskTable';
 import TaskDialog from '../components/TaskDialog';
 import DeleteModal from '../components/DeleteModal';
 import './Tasks.css';
 
 function Tasks() {
-  const { tasks, addTask, updateTask, deleteTask, updateTaskStatus } = useTasks();
-  const { filterStatus, filterCategory, sortField, sortOrder, handleSort, handleFilterStatus, handleFilterCategory } = useFilters();
+  const { tasks, loading, error, addTask, updateTask, deleteTask, updateTaskStatus } = useTasks();
+  const { filterStatus, filterCategory, sortField, sortOrder,
+          handleSort, handleFilterStatus, handleFilterCategory } = useFilters();
   const { addNotification } = useNotifications();
 
-  const [showAddDialog, setShowAddDialog] = useState(false);
-  const [editingTask, setEditingTask] = useState(null);
-  const [deletingTaskId, setDeletingTaskId] = useState(null);
+  // Задача 4: useModal для трёх видов модалок
+  const addModal    = useModal();
+  const editModal   = useModal();
+  const deleteModal = useModal();
 
-  // Задача 9: useCallback для обработчиков
-  const handleAddTask = useCallback((data) => {
-    addTask(data);
-    setShowAddDialog(false);
-    addNotification('Task added successfully!');
-  }, [addTask, addNotification]);
+  // Задача 7: добавление через API
+  const handleAddTask = useCallback(async (data) => {
+    try {
+      await addTask(data);
+      addModal.close();
+      addNotification('Task added successfully!');
+    } catch {
+      addNotification('Failed to add task', 'error');
+    }
+  }, [addTask, addModal, addNotification]);
 
-  const handleUpdateTask = useCallback((data) => {
-    updateTask(data);
-    setEditingTask(null);
-    addNotification('Task updated!');
-  }, [updateTask, addNotification]);
+  // Задача 7: обновление через API
+  const handleUpdateTask = useCallback(async (data) => {
+    try {
+      await updateTask(data);
+      editModal.close();
+      addNotification('Task updated!');
+    } catch {
+      addNotification('Failed to update task', 'error');
+    }
+  }, [updateTask, editModal, addNotification]);
 
-  const handleDeleteTask = useCallback(() => {
-    deleteTask(deletingTaskId);
-    setDeletingTaskId(null);
-    addNotification('Task deleted.', 'info');
-  }, [deleteTask, deletingTaskId, addNotification]);
+  // Задача 8: удаление через API
+  const handleDeleteTask = useCallback(async () => {
+    try {
+      await deleteTask(deleteModal.data);
+      deleteModal.close();
+      addNotification('Task deleted.', 'info');
+    } catch {
+      addNotification('Failed to delete task', 'error');
+    }
+  }, [deleteTask, deleteModal, addNotification]);
 
-  const handleOpenAdd = useCallback(() => setShowAddDialog(true), []);
-  const handleCloseAdd = useCallback(() => setShowAddDialog(false), []);
-  const handleCloseEdit = useCallback(() => setEditingTask(null), []);
-  const handleCancelDelete = useCallback(() => setDeletingTaskId(null), []);
+  const taskToDelete = tasks.find(t => t.id === deleteModal.data);
 
-  const taskToDelete = tasks.find(t => t.id === deletingTaskId);
+  // Задача 6: спиннер при загрузке
+  if (loading) {
+    return (
+      <div className="page-container">
+        <div className="tasks-loading">
+          <div className="loading-spinner" />
+          <p>Loading tasks…</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Задача 6: сообщение об ошибке
+  if (error) {
+    return (
+      <div className="page-container">
+        <div className="tasks-error">
+          <p>⚠ {error}</p>
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="page-container">
@@ -49,7 +92,7 @@ function Tasks() {
           <h1 className="page-title">Tasks</h1>
           <p className="page-subtitle">Manage and track all tasks</p>
         </div>
-        <button className="add-button" onClick={handleOpenAdd}>
+        <button className="add-button" onClick={() => addModal.open()}>
           + Add New Task
         </button>
       </div>
@@ -64,32 +107,33 @@ function Tasks() {
         onFilterCategory={handleFilterCategory}
         onSort={handleSort}
         onStatusChange={updateTaskStatus}
-        onEdit={setEditingTask}
-        onDelete={setDeletingTaskId}
+        onEdit={editModal.open}
+        onDelete={deleteModal.open}
       />
 
-      {showAddDialog && (
+      {/* Задача 4: useModal.isOpen управляет видимостью */}
+      {addModal.isOpen && (
         <TaskDialog
           title="Add New Task"
-          onClose={handleCloseAdd}
+          onClose={addModal.close}
           onSave={handleAddTask}
         />
       )}
 
-      {editingTask && (
+      {editModal.isOpen && (
         <TaskDialog
           title="Edit Task"
-          task={editingTask}
-          onClose={handleCloseEdit}
+          task={editModal.data}
+          onClose={editModal.close}
           onSave={handleUpdateTask}
         />
       )}
 
-      {deletingTaskId && (
+      {deleteModal.isOpen && (
         <DeleteModal
           task={taskToDelete}
           onConfirm={handleDeleteTask}
-          onCancel={handleCancelDelete}
+          onCancel={deleteModal.close}
         />
       )}
     </div>

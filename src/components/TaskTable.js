@@ -1,8 +1,12 @@
+/**
+ * Задача 3: TaskTable использует кастомный хук useFilter для фильтрации задач.
+ */
 import React, { memo, useMemo, useCallback } from 'react';
 import './TaskTable.css';
 import { CATEGORIES } from '../constants';
 import { getCategoryClass, getAvatarColor, formatDate, isOverdue } from '../utils/taskUtils';
 import CustomSelect from './CustomSelect';
+import { useFilter } from '../hooks/useFilter';
 
 const STATUS_OPTIONS = [
   { value: 'To-Do', label: 'To-Do' },
@@ -114,17 +118,13 @@ function TaskTable({
   onEdit,
   onDelete,
 }) {
-  // Задача 8: useMemo для фильтрации и сортировки
-  const { PRIORITY_ORDER } = useMemo(() => ({ PRIORITY_ORDER: { High: 0, Medium: 1, Low: 2 } }), []);
+  const PRIORITY_ORDER = useMemo(() => ({ High: 0, Medium: 1, Low: 2 }), []);
+
+  // Задача 3: useFilter — фильтрация через кастомный хук
+  const filteredTasks = useFilter(tasks, { status: filterStatus, category: filterCategory });
 
   const sortedTasks = useMemo(() => {
-    const filtered = tasks.filter(task => {
-      const statusMatch = filterStatus === 'All' || task.status === filterStatus;
-      const categoryMatch = filterCategory === 'All' || task.category === filterCategory;
-      return statusMatch && categoryMatch;
-    });
-
-    return [...filtered].sort((a, b) => {
+    return [...filteredTasks].sort((a, b) => {
       if (sortField === 'none') return 0;
       let cmp = 0;
       if (sortField === 'title') cmp = a.title.localeCompare(b.title);
@@ -132,7 +132,7 @@ function TaskTable({
       else if (sortField === 'priority') cmp = PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority];
       return sortOrder === 'asc' ? cmp : -cmp;
     });
-  }, [tasks, filterStatus, filterCategory, sortField, sortOrder, PRIORITY_ORDER]);
+  }, [filteredTasks, sortField, sortOrder, PRIORITY_ORDER]);
 
   // Задача 9: useCallback для обработчиков
   const handleSortTitle    = useCallback(() => onSort('title'),    [onSort]);

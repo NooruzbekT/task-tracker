@@ -54,7 +54,7 @@ function Dashboard() {
                     <span className={`recent-title ${task.status === 'Done' ? 'completed' : ''}`}>{task.title}</span>
                     <span className="recent-meta">{task.category} · {task.priority}</span>
                   </div>
-                  <span className={`badge-sm priority-${task.priority.toLowerCase()}`}>{task.status}</span>
+                  <span className={`badge-sm status-badge-${task.status.toLowerCase().replace(' ', '-')}`}>{task.status}</span>
                 </li>
               ))}
             </ul>

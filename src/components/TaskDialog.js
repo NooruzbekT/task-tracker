@@ -1,5 +1,6 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import './TaskDialog.css';
+import { useForm } from '../hooks/useForm';
 import { CATEGORIES, PRIORITIES, STATUSES, TAGS } from '../constants';
 
 const EMPTY_FORM = {
@@ -13,7 +14,6 @@ const EMPTY_FORM = {
   tags: [],
 };
 
-// Задача 2 + 5: Реальная валидация с подсказками
 function getFieldHint(field, value) {
   switch (field) {
     case 'title':
@@ -48,38 +48,33 @@ function FieldFeedback({ field, value, touched }) {
 }
 
 function TaskDialog({ title, task, onClose, onSave }) {
-  const [formData, setFormData] = useState(task ? { ...EMPTY_FORM, ...task } : { ...EMPTY_FORM });
+  const { values: formData, handleChange, setValue } = useForm(
+    task ? { ...EMPTY_FORM, ...task } : { ...EMPTY_FORM }
+  );
   const [touched, setTouched] = useState({});
 
-  // Задача 9: useCallback для set-обработчиков
   const set = useCallback((field) => (e) => {
-    const value = e.target.value;
-    setFormData(prev => ({ ...prev, [field]: value }));
+    handleChange(field)(e);
     setTouched(prev => ({ ...prev, [field]: true }));
-  }, []);
+  }, [handleChange]);
 
-  // Задача 6: обработчик чекбоксов тегов
   const handleTagChange = useCallback((tag) => {
-    setFormData(prev => ({
-      ...prev,
-      tags: prev.tags.includes(tag)
-        ? prev.tags.filter(t => t !== tag)
-        : [...prev.tags, tag],
-    }));
-  }, []);
-
-  const isFormValid = useMemo(() => {
-    return (
-      formData.title.trim().length >= 3 &&
-      formData.assignee.trim().length >= 2 &&
-      formData.description.trim().length > 0 &&
-      formData.dueDate
+    setValue('tags',
+      formData.tags.includes(tag)
+        ? formData.tags.filter(t => t !== tag)
+        : [...formData.tags, tag]
     );
-  }, [formData.title, formData.assignee, formData.description, formData.dueDate]);
+  }, [formData.tags, setValue]);
+
+  const isFormValid = useMemo(() => (
+    formData.title.trim().length >= 3 &&
+    formData.assignee.trim().length >= 2 &&
+    formData.description.trim().length > 0 &&
+    formData.dueDate
+  ), [formData.title, formData.assignee, formData.description, formData.dueDate]);
 
   const handleSubmit = useCallback((e) => {
     e.preventDefault();
-    // Touch all required fields on submit
     setTouched({ title: true, assignee: true, description: true, dueDate: true });
     if (!isFormValid) return;
     onSave(formData);
@@ -100,9 +95,6 @@ function TaskDialog({ title, task, onClose, onSave }) {
         </div>
 
         <form className="dialog-form" onSubmit={handleSubmit}>
-          {/* Задача 3: Несколько управляемых полей */}
-
-          {/* Row 1: Title + Assignee */}
           <div className="form-row-2">
             <div className="form-group">
               <label>Task Title <span className="required">*</span></label>
@@ -130,7 +122,6 @@ function TaskDialog({ title, task, onClose, onSave }) {
             </div>
           </div>
 
-          {/* Row 2: Description */}
           <div className="form-group">
             <label>Description <span className="required">*</span></label>
             <textarea
@@ -144,22 +135,17 @@ function TaskDialog({ title, task, onClose, onSave }) {
             <FieldFeedback field="description" value={formData.description} touched={touched.description} />
           </div>
 
-          {/* Row 3: Category + Priority + Due Date */}
           <div className="form-row-3">
             <div className="form-group">
               <label>Category</label>
-              <select value={formData.category} onChange={set('category')}>
-                {CATEGORIES.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
+              <select value={formData.category} onChange={handleChange('category')}>
+                {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat}</option>)}
               </select>
             </div>
             <div className="form-group">
               <label>Priority</label>
-              <select value={formData.priority} onChange={set('priority')}>
-                {PRIORITIES.map(p => (
-                  <option key={p} value={p}>{p}</option>
-                ))}
+              <select value={formData.priority} onChange={handleChange('priority')}>
+                {PRIORITIES.map(p => <option key={p} value={p}>{p}</option>)}
               </select>
             </div>
             <div className="form-group">
@@ -175,19 +161,15 @@ function TaskDialog({ title, task, onClose, onSave }) {
             </div>
           </div>
 
-          {/* Status (только при редактировании) */}
           {task && (
             <div className="form-group">
               <label>Status</label>
-              <select value={formData.status} onChange={set('status')}>
-                {STATUSES.map(s => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
+              <select value={formData.status} onChange={handleChange('status')}>
+                {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
           )}
 
-          {/* Задача 6: Теги — чекбоксы */}
           <div className="form-group">
             <label>Tags</label>
             <div className="tags-checkboxes">
@@ -204,7 +186,6 @@ function TaskDialog({ title, task, onClose, onSave }) {
             </div>
           </div>
 
-          {/* Задача 3: предпросмотр состояния формы в реальном времени */}
           <div className="form-preview">
             <span className="preview-label">Preview:</span>
             <span className="preview-value">{formData.title || '—'}</span>
@@ -222,7 +203,7 @@ function TaskDialog({ title, task, onClose, onSave }) {
 
           <div className="modal-actions">
             <button type="button" className="btn btn-outline" onClick={onClose}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={false}>
+            <button type="submit" className="btn btn-primary">
               {task ? 'Update Task' : 'Add Task'}
             </button>
           </div>

@@ -1,114 +1,92 @@
-
 .table-container {
   background: white;
-  border-radius: 16px;
+  border-radius: clamp(12px, 1.2vw, 20px);
   border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   overflow: hidden;
 }
 
-/* Toolbar */
+/* ─── Toolbar ───────────────────────────────────────── */
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  background: rgba(249, 250, 251, 0.6);
+  padding: clamp(0.875rem, 1.2vw, 1.5rem) clamp(1rem, 1.8vw, 2rem);
+  background: rgba(249, 250, 251, 0.7);
   border-bottom: 1px solid #f1f5f9;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .toolbar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.6rem;
 }
 
 .toolbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .icon-sm {
-  width: 16px;
-  height: 16px;
+  width: clamp(14px, 1.2vw, 18px);
+  height: clamp(14px, 1.2vw, 18px);
   stroke: #64748b;
   stroke-width: 2;
   fill: none;
 }
 
 .icon-xs {
-  width: 14px;
-  height: 14px;
+  width: clamp(12px, 1vw, 16px);
+  height: clamp(12px, 1vw, 16px);
   stroke: #94a3b8;
   stroke-width: 2;
   fill: none;
 }
 
 .text-sm {
-  font-size: 14px;
+  font-size: clamp(0.8rem, 0.9vw, 1rem);
   color: #475569;
 }
 
 .filter-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: clamp(3px, 0.35vw, 6px) clamp(8px, 0.8vw, 14px);
   border-radius: 12px;
-  font-size: 12px;
+  font-size: clamp(0.7rem, 0.8vw, 0.9rem);
   background: #dbeafe;
   color: #1e40af;
   border: 1px solid #93c5fd;
   font-weight: 600;
 }
 
-.filter-select {
-  height: 36px;
-  padding: 0 12px;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  background: white;
-  color: #334155;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  min-width: 130px;
-}
-
-.filter-select:hover { border-color: #93c5fd; }
-.filter-select:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
-
 .clear-filters {
-  font-size: 12px;
+  font-size: clamp(0.75rem, 0.85vw, 0.95rem);
   color: #64748b;
   background: none;
   border: none;
   cursor: pointer;
   text-decoration: underline;
-  transition: color 0.2s ease;
+  transition: color 0.2s;
 }
 
 .clear-filters:hover { color: #ef4444; }
 
-/* Empty state */
+/* ─── Empty state ───────────────────────────────────── */
 .empty-state {
   text-align: center;
-  padding: 64px 20px;
+  padding: clamp(2rem, 5vw, 5rem) 1.25rem;
 }
 
 .empty-icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 16px;
-  padding: 14px;
+  width: clamp(44px, 4vw, 64px);
+  height: clamp(44px, 4vw, 64px);
+  margin: 0 auto clamp(0.75rem, 1vw, 1.25rem);
+  padding: clamp(10px, 1vw, 16px);
   border-radius: 50%;
   background: #f1f5f9;
   display: flex;
@@ -117,8 +95,8 @@
 }
 
 .empty-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 60%;
+  height: 60%;
   stroke: #94a3b8;
   stroke-width: 2;
   fill: none;
@@ -126,72 +104,69 @@
 
 .empty-text {
   color: #64748b;
-  font-size: 16px;
-  margin-bottom: 4px;
+  font-size: clamp(0.9rem, 1.1vw, 1.2rem);
+  margin-bottom: 0.3rem;
 }
 
 .empty-hint {
   color: #94a3b8;
-  font-size: 14px;
+  font-size: clamp(0.8rem, 0.9vw, 1rem);
 }
 
-/* Table */
+/* ─── Table ─────────────────────────────────────────── */
 .table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.table thead {
-  background: rgba(249, 250, 251, 0.8);
-}
+.table thead { background: rgba(249, 250, 251, 0.9); }
 
 .table th {
-  padding: 12px 16px;
+  padding: clamp(0.65rem, 0.9vw, 1.1rem) clamp(0.75rem, 1.2vw, 1.5rem);
   text-align: left;
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-semibold);
+  font-size: clamp(0.75rem, 0.9vw, 1rem);
+  font-weight: 600;
   color: #475569;
   border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
 }
 
 .table th.actions-header { text-align: right; }
 
 .table tbody tr {
   border-bottom: 1px solid #f1f5f9;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s;
 }
 
-.table tbody tr:hover {
-  background: rgba(219, 234, 254, 0.3);
-}
+.table tbody tr:hover { background: rgba(219, 234, 254, 0.25); }
 
 .table td {
-  padding: 16px;
-  font-size: var(--text-base);
+  padding: clamp(0.875rem, 1.2vw, 1.5rem) clamp(0.75rem, 1.2vw, 1.5rem);
+  font-size: clamp(0.825rem, 0.95vw, 1.05rem);
   color: #334155;
   vertical-align: middle;
 }
 
-/* Sort Button */
+/* ─── Sort button ───────────────────────────────────── */
 .sort-button {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.4rem;
   background: none;
   border: none;
   cursor: pointer;
   color: #64748b;
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-semibold);
-  transition: color 0.15s ease;
+  font-size: clamp(0.75rem, 0.9vw, 1rem);
+  font-weight: 600;
+  transition: color 0.15s;
   padding: 0;
 }
 
 .sort-button:hover, .sort-button.active { color: #2563eb; }
 
 .sort-icon {
-  width: 14px;
-  height: 14px;
+  width: clamp(12px, 1vw, 16px);
+  height: clamp(12px, 1vw, 16px);
   display: flex;
   align-items: center;
   opacity: 0.6;
@@ -201,21 +176,21 @@
 .sort-button.active .sort-icon { opacity: 1; }
 
 .sort-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 100%;
+  height: 100%;
   stroke: currentColor;
   stroke-width: 2;
   fill: none;
 }
 
-/* Task Title Cell */
-.task-title-cell { max-width: 300px; }
+/* ─── Task title cell ───────────────────────────────── */
+.task-title-cell { max-width: clamp(180px, 22vw, 360px); }
 
 .task-title {
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-semibold);
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+  font-weight: 600;
   color: #1e293b;
-  margin-bottom: 4px;
+  margin-bottom: 0.25rem;
 }
 
 .task-title.completed {
@@ -224,24 +199,24 @@
 }
 
 .task-description {
-  font-size: var(--text-sm);
+  font-size: clamp(0.75rem, 0.85vw, 0.95rem);
   color: #64748b;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* ─── Badges (2× size) ─────────────────────────────── */
+/* ─── Badges ────────────────────────────────────────── */
 .badge {
   display: inline-block;
-  padding: 8px 24px;
-  border-radius: 16px;
-  font-size: 24px;
+  padding: clamp(3px, 0.4vw, 6px) clamp(10px, 1vw, 16px);
+  border-radius: 20px;
+  font-size: clamp(0.72rem, 0.85vw, 0.95rem);
   font-weight: 600;
   border: 1px solid;
+  white-space: nowrap;
 }
 
 .category-design       { background: #fce7f3; color: #be185d; border-color: #fbcfe8; }
@@ -255,62 +230,57 @@
 .priority-medium { background: #fef3c7; color: #92400e; border-color: #fde68a; }
 .priority-low    { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
 
-/* ─── Date Text (2× size) ──────────────────────────── */
+/* ─── Date ──────────────────────────────────────────── */
 .date-text {
-  font-size: 28px;
+  font-size: clamp(0.8rem, 0.95vw, 1.05rem);
   color: #475569;
+  white-space: nowrap;
 }
 
-.date-text.overdue {
-  color: #dc2626;
-  font-weight: 500;
-}
+.date-text.overdue { color: #dc2626; font-weight: 500; }
+.warning-icon { color: #ef4444; margin-right: 0.25rem; }
 
-.warning-icon {
-  color: #ef4444;
-  margin-right: 4px;
-}
-
-/* ─── Assignee Cell (2× size) ─────────────────────── */
+/* ─── Assignee ──────────────────────────────────────── */
 .assignee-cell {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(0.4rem, 0.7vw, 0.75rem);
 }
 
 .avatar {
-  width: 56px;
-  height: 56px;
+  width: clamp(32px, 2.8vw, 44px);
+  height: clamp(32px, 2.8vw, 44px);
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #3b82f6, #a855f7);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: clamp(0.75rem, 1vw, 1.1rem);
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .assignee-cell span {
-  font-size: 28px;
-  color: #475569;
+  font-size: clamp(0.8rem, 0.95vw, 1.05rem);
+  color: #334155;
+  white-space: nowrap;
 }
 
-/* Action Buttons */
+/* ─── Action buttons ────────────────────────────────── */
 .action-buttons {
   display: flex;
   justify-content: flex-end;
-  gap: 4px;
+  gap: 0.25rem;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.15s;
 }
 
 .table-row:hover .action-buttons { opacity: 1; }
 
 .action-btn {
-  width: 32px;
-  height: 32px;
+  width: clamp(28px, 2.2vw, 38px);
+  height: clamp(28px, 2.2vw, 38px);
   border: none;
   background: transparent;
   border-radius: 8px;
@@ -318,12 +288,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
 }
 
 .action-btn svg {
-  width: 16px;
-  height: 16px;
+  width: clamp(13px, 1.1vw, 18px);
+  height: clamp(13px, 1.1vw, 18px);
   stroke-width: 2;
   fill: none;
 }
@@ -331,58 +301,20 @@
 .edit-btn   { color: #64748b; }
 .delete-btn { color: #64748b; }
 
-.edit-btn:hover {
-  background: #dbeafe;
-  color: #2563eb;
-  transform: scale(0.9);
+.edit-btn:hover   { background: #dbeafe; color: #2563eb; }
+.delete-btn:hover { background: #fee2e2; color: #dc2626; }
+.action-btn:active { transform: scale(0.88); }
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .table-container { overflow-x: auto; }
+  .table { min-width: 750px; }
+  .toolbar { flex-wrap: wrap; gap: 0.5rem; }
 }
 
-.delete-btn:hover {
-  background: #fee2e2;
-  color: #dc2626;
-  transform: scale(0.9);
-}
-
-.action-btn:active { transform: scale(0.85); }
-
-/* =====================================================
-   Responsive — Desktop (≥1024px)
-   ===================================================== */
-@media (min-width: 1024px) {
-  .table th   { font-size: var(--text-sm); }
-  .table td   { font-size: var(--text-base); }
-  .task-title { font-size: var(--text-base); }
-  .task-description { font-size: var(--text-sm); }
-}
-
-/* =====================================================
-   Responsive — Tablet (768px – 1023px)
-   ===================================================== */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .table th { font-size: var(--text-xs); padding: 10px 12px; }
-  .table td { font-size: var(--text-sm); padding: 12px; }
-  .task-title       { font-size: var(--text-sm); }
-  .task-description { font-size: var(--text-xs); }
-  .table-container  { overflow-x: auto; }
-  .table            { min-width: 800px; }
-  .toolbar          { flex-wrap: wrap; gap: 8px; }
-}
-
-/* =====================================================
-   Responsive — Mobile (< 768px)
-   ===================================================== */
 @media (max-width: 767px) {
-  .badge { font-size: 20px; padding: 6px 16px; }
-
-  .table th { font-size: var(--text-xs); padding: 8px 10px; }
-  .table td { font-size: var(--text-xs); padding: 10px; }
-  .task-title       { font-size: var(--text-sm); }
-  .task-description { font-size: var(--text-xs); }
-  .table-container  { overflow-x: auto; }
-  .table            { min-width: 700px; }
-
-  .toolbar          { flex-direction: column; align-items: stretch; }
-  .toolbar-left,
-  .toolbar-right    { width: 100%; }
-  .toolbar-right    { flex-direction: column; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar-left, .toolbar-right { width: 100%; }
+  .toolbar-right { flex-direction: column; }
+  .table { min-width: 650px; }
 }
